@@ -12,9 +12,13 @@ import Footer from "./layouts/Footer/Footer";
 import Header from "./layouts/Header/Header";
 import SharedLayout from "./layouts/SharedLayout/SharedLayout";
 import { useMenuToggle } from "./hooks/useMenuToggle";
+import { useScreenSize } from "./hooks/useScreenSize";
+import NavMenu from "./components/NavMenu/NavMenu";
 
 const App: React.FC = () => {
   const { isMenu, toggleMenu } = useMenuToggle();
+
+  const {isMobile} = useScreenSize();
 
   useEffect(() => {
     if (isMenu) {
@@ -32,7 +36,8 @@ const App: React.FC = () => {
     <SC.AppStyled>
       <Header>
         <Logo />
-        <BurgerBtn toggleMenu={toggleMenu} isMenu={isMenu}/>
+        {isMobile ?  <BurgerBtn toggleMenu={toggleMenu} isMenu={isMenu}/> : <NavMenu/>}
+       
       </Header>
       {isMenu && (
         <BurgerPortal>
