@@ -4,6 +4,24 @@ export const ApproachListStyled = styled.ul`
   padding-left: 16px;
   padding-right: 16px;
 
+  @media (min-width: 768px) {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 60%;
+
+transform: translate(-0%, 205%);
+
+    padding-top: 120px;
+    padding-bottom: 120px;
+    padding-left: 42px;
+    padding-right: 40px;
+
+    background-color: #f94f4f;
+  }
+
   & > li {
     position: relative;
 
@@ -28,19 +46,19 @@ export const ApproachListStyled = styled.ul`
       opacity: 0.7;
     }
 
-    & > h6{
-        position: absolute;
+    & > h6 {
+      position: absolute;
 
-        top: 0;
-        left: 0;
+      top: 0;
+      left: 0;
 
-        transform: translate(-16px, -50%);
+      transform: translate(-16px, -50%);
 
-        font-size: 80px;
-        line-height: 1.1;
-        font-weight: 800;
+      font-size: 80px;
+      line-height: 1.1;
+      font-weight: 800;
 
-        opacity: 0.2;
+      opacity: 0.2;
     }
   }
 `;

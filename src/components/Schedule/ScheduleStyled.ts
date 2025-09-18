@@ -1,6 +1,14 @@
 import styled from "@emotion/styled";
 
 export const MainCon = styled.div`
+
+@media (min-width: 768px){
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
   & > h3 {
     margin-bottom: 48px;
 

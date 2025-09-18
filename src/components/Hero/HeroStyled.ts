@@ -1,9 +1,19 @@
 import styled from "@emotion/styled";
 
 import bgHeroPicMob from "../../assets/images/mobile/image-hero.jpg";
+import bgHeroPicTab from "../../assets/images/tablet/image-hero.jpg";
 
 export const HeroCon = styled.div`
   margin-bottom: 96px;
+
+  @media (min-width: 768px) {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 0;
+  }
 `;
 
 export const BgImgCon = styled.div`
@@ -15,17 +25,39 @@ export const BgImgCon = styled.div`
   margin-bottom: 56px;
 
   background-image: url(${bgHeroPicMob});
+
+  @media (min-width: 768px) {
+    height: 606px;
+
+    margin-bottom: 0;
+
+    background-image: url(${bgHeroPicTab});
+    background-size: cover;
+  }
 `;
 
 export const HeroContentCon = styled.div`
   padding-left: 24px;
   padding-right: 24px;
 
+  @media (min-width: 768px) {
+    display: inline-block;
+    width: 100%;
+
+    padding-left: 40px;
+  }
+
   & > h3 {
     margin-bottom: 16px;
 
     font-size: 40px;
     font-weight: 800;
+
+    @media (min-width: 768px) {
+      margin-bottom: 20px;
+
+      font-size: 56px;
+    }
   }
 
   & > p {
@@ -33,6 +65,10 @@ export const HeroContentCon = styled.div`
 
     font-size: 15px;
     line-height: 1.67;
+
+    @media (min-width: 768px){
+        margin-bottom: 32px;
+    }
   }
 
   & > button {
