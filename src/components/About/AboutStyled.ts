@@ -5,6 +5,14 @@ export const AboutList = styled.ul`
 
   & > li:nth-of-type(1) {
     background-color: #191921;
+
+    @media (min-width: 768px){
+position: relative;
+
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+    }
   }
 
   & > li:nth-of-type(2) {
@@ -14,9 +22,24 @@ export const AboutList = styled.ul`
     padding-right: 24px;
 
     background-color: #f94f4f;
+
+    @media (min-width: 768px){
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+
+        background-color: transparent;
+    }
   }
 
   & > li:nth-of-type(3) {
+
+    @media (min-width: 768px){
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
   }
 `;
 
@@ -26,6 +49,10 @@ export const StrategicPicThumb = styled.div`
   display: inline-block;
   width: 100%;
   height: 200px;
+
+@media (min-width: 768px){
+    width: 50%;
+}
 
   &::before {
     position: absolute;
@@ -41,6 +68,10 @@ export const StrategicPicThumb = styled.div`
 
     background-color: #000;
     opacity: 0.2;
+
+    @media (min-width: 768px){
+        height: 658px;
+    }
   }
 
   &::after {
@@ -71,6 +102,15 @@ export const StrategicContent = styled.div`
   padding-right: 24px;
 
   color: #fff;
+
+@media (min-width: 768px){
+    width: 50%;
+
+    padding-top: 120px;
+    padding-bottom: 120px;
+    padding-left: 68px;
+    padding-right: 40px;
+}
 
   & > h3 {
     margin-bottom: 24px;
@@ -124,12 +164,23 @@ export const StrategicContent = styled.div`
 export const ApproachTitleCon = styled.div`
   margin-bottom: 48px;
 
+@media (min-width: 768px){
+width: 40%;
+
+    padding-top: 126px;
+    padding-bottom: 74px;
+}
+
   & > h3 {
     font-size: 32px;
     line-height: 1.25;
     font-weight: 800;
 
     color: #fff;
+
+    @media (min-width: 768px){
+        color: #000;
+    }
   }
 `;
 

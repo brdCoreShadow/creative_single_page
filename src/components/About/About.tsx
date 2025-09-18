@@ -2,16 +2,55 @@ import ApproachList from "./ApproachList";
 
 import * as SC from "./AboutStyled";
 
+import { useState } from "react";
+
 import forwardBtnPic from "../../assets/images/desktop/icon-arrow-next.svg";
 import backBtnPic from "../../assets/images/desktop/icon-arrow-previous.svg";
 import slidePicMob1 from "../../assets/images/mobile/image-slide-1.jpg";
 import slidePicMob2 from "../../assets/images/mobile/image-slide-2.jpg";
 import slidePicMob3 from "../../assets/images/mobile/image-slide-3.jpg";
+
+import slidePicTab1 from "../../assets/images/tablet/image-slide-1.jpg"
+import slidePicTab2 from "../../assets/images/tablet/image-slide-2.jpg"
+import slidePicTab3 from "../../assets/images/tablet/image-slide-3.jpg";
+
+import slidePicDesk1 from "../../assets/images/desktop/image-slide-1.jpg"
+import slidePicDesk2 from "../../assets/images/desktop/image-slide-2.jpg"
+import slidePicDesk3 from "../../assets/images/desktop/image-slide-3.jpg"
+
 import strategicPicMob from "../../assets/images/mobile/image-strategic.jpg";
-import { useState } from "react";
+import strategicPicTab from "../../assets/images/tablet/image-strategic.jpg";
+import { useScreenSize } from "@/hooks/useScreenSize";
 
 const About: React.FC = () => {
   const [slide, setSlide] = useState(1);
+
+  const { isTablet, isMobile, isDesktop } = useScreenSize();
+
+
+const handleSlide = () => {
+
+if (isTablet && slide == 1){
+    return slidePicTab1
+} else if (isTablet && slide == 2){
+    return slidePicTab2
+} else if (isTablet && slide == 3){
+    return slidePicTab3
+} else if (isMobile && slide ==1 ) {
+    return slidePicMob1
+} else if (isMobile && slide == 2){
+    return slidePicMob2
+} else if (isMobile && slide == 3){
+    return slidePicMob3
+} else if (isDesktop && slide == 1){
+    return slidePicDesk1
+} else if (isDesktop && slide == 2){
+    return slidePicDesk2
+} else {
+    return slidePicDesk3;
+}
+
+}
 
   const handleNextSlide = () => {
     if (slide < 3) {
@@ -54,7 +93,10 @@ const About: React.FC = () => {
     <SC.AboutList>
       <li>
         <SC.StrategicPicThumb>
-          <img src={strategicPicMob} alt="strategic" />
+          <img
+            src={isTablet ? strategicPicTab : strategicPicMob}
+            alt="strategic"
+          />
         </SC.StrategicPicThumb>
         <SC.StrategicContent>
           <h3>
@@ -80,11 +122,7 @@ const About: React.FC = () => {
           <SC.PicThumb>
             <img
               src={
-                slide === 1
-                  ? slidePicMob1
-                  : slide === 2
-                  ? slidePicMob2
-                  : slidePicMob3
+                handleSlide()
               }
               alt="pic"
             />
@@ -107,11 +145,14 @@ const About: React.FC = () => {
           </SC.PicConContent>
         </SC.PicCon>
         <SC.SliderCon>
-          <h3> {slide === 1
-                ? project[0].product
-                : slide === 2
-                ? project[1].product
-                : project[2].product}</h3>
+          <h3>
+            {" "}
+            {slide === 1
+              ? project[0].product
+              : slide === 2
+              ? project[1].product
+              : project[2].product}
+          </h3>
           <SC.SliderBtnCon>
             <button type="button" onClick={handlePrevSlide}>
               <img src={backBtnPic} alt="prev" />
