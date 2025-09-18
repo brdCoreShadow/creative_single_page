@@ -6,12 +6,12 @@ export const AboutList = styled.ul`
   & > li:nth-of-type(1) {
     background-color: #191921;
 
-    @media (min-width: 768px){
-position: relative;
+    @media (min-width: 768px) {
+      position: relative;
 
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
     }
   }
 
@@ -23,22 +23,23 @@ position: relative;
 
     background-color: #f94f4f;
 
-    @media (min-width: 768px){
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
+    @media (min-width: 768px) {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
 
-        background-color: transparent;
+      background-color: transparent;
     }
   }
 
   & > li:nth-of-type(3) {
+    @media (min-width: 768px) {
+      position: relative;
 
-    @media (min-width: 768px){
-        display: flex;
-        flex-direction: row-reverse;
-        align-items: flex-start;
-        justify-content: space-between;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: flex-start;
+      justify-content: space-between;
     }
   }
 `;
@@ -50,9 +51,9 @@ export const StrategicPicThumb = styled.div`
   width: 100%;
   height: 200px;
 
-@media (min-width: 768px){
+  @media (min-width: 768px) {
     width: 50%;
-}
+  }
 
   &::before {
     position: absolute;
@@ -69,8 +70,8 @@ export const StrategicPicThumb = styled.div`
     background-color: #000;
     opacity: 0.2;
 
-    @media (min-width: 768px){
-        height: 658px;
+    @media (min-width: 768px) {
+      height: 658px;
     }
   }
 
@@ -92,6 +93,10 @@ export const StrategicPicThumb = styled.div`
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='135' height='61'><path d='M98.882 60.408c10.951 0 19.618-4.864 25.999-14.593 6.38-9.728 9.571-23.054 9.571-39.977h-29.19c-.633 3.439-1.9 6.199-3.8 8.28-1.902 2.082-4.662 3.123-8.283 3.123-3.258 0-6.788-.86-10.59-2.58a354.773 354.773 0 01-12.354-5.905C65.8 6.54 60.89 4.594 55.505 2.92 50.119 1.245 44.214.408 37.787.408c-11.585 0-20.704 4.887-27.356 14.66C3.778 24.843.452 38.1.452 54.843h29.19c.633-3.348 2.059-6.063 4.276-8.144 2.218-2.082 5.182-3.123 8.893-3.123 3.077 0 6.471.838 10.182 2.512a437.483 437.483 0 0112.49 5.905c4.616 2.262 9.708 4.23 15.274 5.905 5.566 1.674 11.608 2.511 18.125 2.511z' fill='%23F94F4F' fill-rule='nonzero'/></svg>");
 
     background-size: cover;
+
+    @media (min-width: 768px){
+        transform: translate(344px, 0);
+    }
   }
 `;
 
@@ -103,14 +108,14 @@ export const StrategicContent = styled.div`
 
   color: #fff;
 
-@media (min-width: 768px){
+  @media (min-width: 768px) {
     width: 50%;
 
     padding-top: 120px;
     padding-bottom: 120px;
     padding-left: 68px;
     padding-right: 40px;
-}
+  }
 
   & > h3 {
     margin-bottom: 24px;
@@ -164,12 +169,12 @@ export const StrategicContent = styled.div`
 export const ApproachTitleCon = styled.div`
   margin-bottom: 48px;
 
-@media (min-width: 768px){
-width: 40%;
+  @media (min-width: 768px) {
+    width: 40%;
 
     padding-top: 126px;
     padding-bottom: 74px;
-}
+  }
 
   & > h3 {
     font-size: 32px;
@@ -178,8 +183,8 @@ width: 40%;
 
     color: #fff;
 
-    @media (min-width: 768px){
-        color: #000;
+    @media (min-width: 768px) {
+      color: #000;
     }
   }
 `;
@@ -193,6 +198,11 @@ export const PicCon = styled.div`
   height: 404px;
 
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+  @media (min-width: 768px) {
+    width: 438px;
+    height: auto;
+  }
 
   &::before {
     position: absolute;
@@ -249,6 +259,21 @@ export const SliderCon = styled.div`
 
   background-color: #191921;
 
+  @media (min-width: 768px) {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    z-index: 5;
+
+    width: 390px;
+
+    padding-top: 100px;
+    padding-bottom: 100px;
+    padding-left: 40px;
+    padding-right: 70px;
+  }
+
   & > h3 {
     margin-bottom: 24px;
 
@@ -261,15 +286,15 @@ export const SliderCon = styled.div`
 `;
 
 export const SliderBtnCon = styled.div`
-display: flex;
-flex-direction: row;
-align-items: center;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 
-& > button:not(:last-of-type){
+  & > button:not(:last-of-type) {
     margin-right: 16px;
-}
+  }
 
-& > button{
+  & > button {
     background-color: transparent;
-}
-`
+  }
+`;
