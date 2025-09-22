@@ -2,6 +2,7 @@ import styled from "@emotion/styled";
 
 import bgHeroPicMob from "../../assets/images/mobile/image-hero.jpg";
 import bgHeroPicTab from "../../assets/images/tablet/image-hero.jpg";
+import bgHeroPicDesk from "../../assets/images/desktop/image-hero.jpg"
 
 export const HeroCon = styled.div`
   margin-bottom: 96px;
@@ -33,6 +34,13 @@ export const BgImgCon = styled.div`
 
     background-image: url(${bgHeroPicTab});
     background-size: cover;
+  }
+
+  @media (min-width:1280px){
+    
+    background-image: url(${bgHeroPicDesk});
+    background-size: contain;
+    background-repeat: no-repeat;
   }
 `;
 
